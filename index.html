@@ -331,8 +331,10 @@ const records = [
   const preview = document.getElementById("pdf-preview");
   if (record.pdfUrl) {
     if (openLink) openLink.href = record.pdfUrl;
-    if (preview) preview.src = record.pdfUrl;
-  } else {
+if (preview) {
+    preview.src = "https://docs.google.com/gview?embedded=1&url="
+        + encodeURIComponent(record.pdfUrl);
+}  } else {
     if (openLink) openLink.style.display = "none";
     if (preview) preview.style.display = "none";
   }
